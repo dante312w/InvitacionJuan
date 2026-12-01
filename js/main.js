@@ -15,7 +15,10 @@
   const hora = fmt({ hour: 'numeric', minute: '2-digit', hour12: true });
 
   const inicioCeremonia = new Date(D.ceremonia.inicio);
-  const inicioCena = new Date(D.cena.inicio);
+  const finCeremonia = new Date(inicioCeremonia.getTime() + D.ceremonia.duracionMin * 60_000);
+  // Sin hora fija, la recepción empieza cuando termina la ceremonia
+  const recepcionConHora = Boolean(D.recepcion.inicio);
+  const inicioRecepcion = recepcionConHora ? new Date(D.recepcion.inicio) : finCeremonia;
   const limite = new Date(`${D.confirmarAntesDe}T12:00:00-05:00`);
 
   const mapa = (direccion) =>
@@ -31,12 +34,12 @@
     fechaLarga: fechaLarga.format(inicioCeremonia),
     fechaLimite: fechaCorta.format(limite),
     horaCeremonia: hora.format(inicioCeremonia),
-    horaCena: hora.format(inicioCena),
+    horaRecepcion: recepcionConHora ? hora.format(inicioRecepcion) : 'Al terminar',
     tituloCeremonia: D.ceremonia.titulo,
     lugarCeremonia: D.ceremonia.lugar,
-    tituloCena: D.cena.titulo,
-    lugarCena: D.cena.lugar,
-    direccionCena: D.cena.direccion,
+    tituloRecepcion: D.recepcion.titulo,
+    lugarRecepcion: D.recepcion.lugar,
+    direccionRecepcion: D.recepcion.direccion,
     vestuario: D.vestuario,
     cuentaRegresiva: textoCuenta(inicioCeremonia),
   };
@@ -50,7 +53,7 @@
 
   const enlaces = {
     mapaCeremonia: D.ceremonia.direccion && mapa(D.ceremonia.direccion),
-    mapaCena: D.cena.direccion && mapa(D.cena.direccion),
+    mapaRecepcion: D.recepcion.direccion && mapa(D.recepcion.direccion),
   };
   document.querySelectorAll('[data-enlace]').forEach((el) => {
     const url = enlaces[el.dataset.enlace];
@@ -223,11 +226,11 @@
         [D.ceremonia.lugar, D.ceremonia.direccion].filter(Boolean).join(', '),
       ),
       ...evento(
-        'cena',
-        `Cena de grado de ${nombre}`,
-        inicioCena,
-        D.cena.duracionMin,
-        [D.cena.lugar, D.cena.direccion].filter(Boolean).join(', '),
+        'recepcion',
+        `${D.recepcion.titulo} del grado de ${nombre}`,
+        inicioRecepcion,
+        D.recepcion.duracionMin,
+        [D.recepcion.lugar, D.recepcion.direccion].filter(Boolean).join(', '),
       ),
       'END:VCALENDAR',
     ];
