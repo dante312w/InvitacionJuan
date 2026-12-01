@@ -15,7 +15,10 @@
   const hora = fmt({ hour: 'numeric', minute: '2-digit', hour12: true });
 
   const inicioCeremonia = new Date(D.ceremonia.inicio);
-  const inicioCena = new Date(D.cena.inicio);
+  const finCeremonia = new Date(inicioCeremonia.getTime() + D.ceremonia.duracionMin * 60_000);
+  // Sin hora fija, la recepción empieza cuando termina la ceremonia
+  const recepcionConHora = Boolean(D.recepcion.inicio);
+  const inicioRecepcion = recepcionConHora ? new Date(D.recepcion.inicio) : finCeremonia;
   const limite = new Date(`${D.confirmarAntesDe}T12:00:00-05:00`);
 
   const mapa = (direccion) =>
@@ -31,14 +34,15 @@
     fechaLarga: fechaLarga.format(inicioCeremonia),
     fechaLimite: fechaCorta.format(limite),
     horaCeremonia: hora.format(inicioCeremonia),
-    horaCena: hora.format(inicioCena),
+    horaRecepcion: recepcionConHora ? hora.format(inicioRecepcion) : 'Al terminar',
     tituloCeremonia: D.ceremonia.titulo,
     lugarCeremonia: D.ceremonia.lugar,
-    tituloCena: D.cena.titulo,
-    lugarCena: D.cena.lugar,
-    direccionCena: D.cena.direccion,
+    tituloRecepcion: D.recepcion.titulo,
+    lugarRecepcion: D.recepcion.lugar,
+    direccionRecepcion: D.recepcion.direccion,
     vestuario: D.vestuario,
     cuentaRegresiva: textoCuenta(inicioCeremonia),
+    firma: D.mensaje?.firma,
   };
 
   document.querySelectorAll('[data-campo]').forEach((el) => {
@@ -50,7 +54,7 @@
 
   const enlaces = {
     mapaCeremonia: D.ceremonia.direccion && mapa(D.ceremonia.direccion),
-    mapaCena: D.cena.direccion && mapa(D.cena.direccion),
+    mapaRecepcion: D.recepcion.direccion && mapa(D.recepcion.direccion),
   };
   document.querySelectorAll('[data-enlace]').forEach((el) => {
     const url = enlaces[el.dataset.enlace];
@@ -88,7 +92,11 @@
     };
 
     let intro = 0;
-    const detenerIntro = () => cancelAnimationFrame(intro);
+    let tocado = false;
+    const detenerIntro = () => {
+      tocado = true;
+      cancelAnimationFrame(intro);
+    };
 
     // Teclado y lector de pantalla
     control.addEventListener('input', () => {
@@ -118,8 +126,9 @@
 
     pintar(Number(control.value));
 
-    // Un solo gesto al cargar: la línea se mece para mostrar que la foto se puede mover.
-    if (!reduceMotion) {
+    // Un solo gesto cuando la foto aparece en pantalla: la línea se mece para mostrar
+    // que se puede mover. Si el visitante ya la tocó, no se mueve sola.
+    if (!reduceMotion && 'IntersectionObserver' in window) {
       const puntos = [50, 76, 28, 50];
       const duracion = 2200;
       let inicio = 0;
@@ -134,11 +143,49 @@
         pintar(valor);
         if (t < 1) intro = requestAnimationFrame(paso);
       };
-      const arrancar = () => setTimeout(() => (intro = requestAnimationFrame(paso)), 700);
-      const img = comparador.querySelector('.comparador__antes img');
-      if (img.complete) arrancar();
-      else img.addEventListener('load', arrancar, { once: true });
+      const observador = new IntersectionObserver(
+        (entradas) => {
+          if (!entradas.some((e) => e.isIntersecting)) return;
+          observador.disconnect();
+          setTimeout(() => {
+            if (!tocado) intro = requestAnimationFrame(paso);
+          }, 500);
+        },
+        { threshold: 0.6 },
+      );
+      observador.observe(comparador);
     }
+  }
+
+  // ---------- Pergamino ----------
+  const contenedorMensaje = document.querySelector('[data-mensaje]');
+  const parrafos = D.mensaje?.parrafos?.filter(Boolean) ?? [];
+  if (contenedorMensaje && parrafos.length) {
+    contenedorMensaje.replaceChildren(
+      ...parrafos.map((texto) => {
+        const p = document.createElement('p');
+        p.textContent = texto;
+        return p;
+      }),
+    );
+  }
+
+  // Sin JavaScript el pergamino se ve abierto; con JavaScript empieza enrollado y se abre al tocarlo.
+  const pergamino = document.querySelector('[data-pergamino]');
+  if (pergamino) {
+    const boton = pergamino.querySelector('.pergamino__boton');
+    const hoja = pergamino.querySelector('.pergamino__hoja');
+    const fijar = (abierto) => {
+      pergamino.classList.toggle('is-enrollado', !abierto);
+      hoja.inert = !abierto;
+      boton.setAttribute('aria-expanded', String(abierto));
+      boton.textContent = abierto ? 'Enrollar el pergamino' : 'Abrir el pergamino';
+    };
+    fijar(false);
+    boton.hidden = false;
+    boton.addEventListener('click', () => {
+      fijar(pergamino.classList.contains('is-enrollado'));
+    });
   }
 
   // ---------- Confirmación por WhatsApp ----------
@@ -223,11 +270,11 @@
         [D.ceremonia.lugar, D.ceremonia.direccion].filter(Boolean).join(', '),
       ),
       ...evento(
-        'cena',
-        `Cena de grado de ${nombre}`,
-        inicioCena,
-        D.cena.duracionMin,
-        [D.cena.lugar, D.cena.direccion].filter(Boolean).join(', '),
+        'recepcion',
+        `${D.recepcion.titulo} del grado de ${nombre}`,
+        inicioRecepcion,
+        D.recepcion.duracionMin,
+        [D.recepcion.lugar, D.recepcion.direccion].filter(Boolean).join(', '),
       ),
       'END:VCALENDAR',
     ];
