@@ -1,0 +1,532 @@
+/* Invitación de grado de Juan Diego
+   Dirección: "Toda una vida en una foto". El comparador preescolar → bachiller es el único
+   elemento llamativo; el resto es tipografía tranquila sobre un gris azulado frío. */
+
+:root {
+  /* Color: sacado de las fotos (toga azul, pared mostaza del preescolar, estola dorada) */
+  --color-fondo: #eef0f3;
+  --color-superficie: #ffffff;
+  --color-tinta: #1c2a4a;
+  --color-tenue: #4d5872;
+  --color-toga: #24408e;
+  --color-mostaza: #e3b24e;
+  --color-oro: #c9a24a;
+  --color-linea: #d5d9e1;
+  --color-error: #a3262a;
+
+  --font-display: 'Bodoni Moda', 'Didot', 'Times New Roman', serif;
+  --font-texto: 'Figtree', system-ui, sans-serif;
+
+  /* Escala tipográfica (razón ~1.333) */
+  --fs-pequeno: 0.875rem;
+  --fs-base: 1.0625rem;
+  --fs-medio: 1.375rem;
+  --fs-grande: clamp(1.9rem, 1.4rem + 2.2vw, 2.8rem);
+  --fs-hora: clamp(2.6rem, 1.8rem + 3.6vw, 4.4rem);
+  --fs-nombre: clamp(3.4rem, 1.6rem + 8vw, 7.5rem);
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: clamp(4.5rem, 3rem + 6vw, 8rem);
+
+  --ancho: 72rem;
+  --gutter: clamp(1rem, 0.5rem + 3vw, 3rem);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-fondo);
+  color: var(--color-tinta);
+  font-family: var(--font-texto);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-toga);
+  outline-offset: 3px;
+}
+
+.saltar {
+  position: absolute;
+  left: var(--space-2);
+  top: -4rem;
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-tinta);
+  color: #fff;
+  z-index: 10;
+}
+.saltar:focus {
+  top: var(--space-2);
+}
+
+.contenedor {
+  max-width: var(--ancho);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.titulo-seccion {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-grande);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--ancho);
+  margin-inline: auto;
+  padding: var(--space-4) var(--gutter) var(--space-5);
+}
+
+.hero__saludo {
+  color: var(--color-tenue);
+  font-size: var(--fs-medio);
+  font-family: var(--font-display);
+  font-style: italic;
+}
+
+.hero__nombre {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-nombre);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  margin-top: var(--space-2);
+}
+.hero__nombre > span {
+  display: block;
+}
+.hero__apellidos {
+  font-size: 0.42em;
+  letter-spacing: 0;
+  margin-top: 0.35em;
+  color: var(--color-toga);
+}
+
+.hero__lema {
+  max-width: 26ch;
+  margin-top: var(--space-3);
+  font-size: var(--fs-medio);
+  line-height: 1.4;
+}
+
+.hero__pista {
+  font-size: var(--fs-pequeno);
+  color: var(--color-tenue);
+  text-align: center;
+}
+
+/* ---------- Comparador ---------- */
+
+.comparador {
+  --pos: 50%;
+  position: relative;
+  aspect-ratio: 900 / 1250;
+  width: 100%;
+  max-width: 32rem;
+  justify-self: center;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--color-mostaza);
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: ew-resize;
+  /* El scroll vertical sigue funcionando; el gesto horizontal mueve la línea */
+  touch-action: pan-y;
+}
+.comparador:has(.comparador__control:focus-visible) {
+  outline: 2px solid var(--color-toga);
+  outline-offset: 4px;
+}
+
+.comparador__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.comparador__antes {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+}
+
+.comparador__linea {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  width: 2px;
+  margin-left: -1px;
+  background: #fff;
+  pointer-events: none;
+}
+
+.comparador__tirador {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-tinta);
+  transform: translate(-50%, -50%);
+  transition: transform 0.3s var(--ease);
+}
+.comparador:hover .comparador__tirador,
+.comparador.is-arrastrando .comparador__tirador {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* El arrastre con mouse o dedo lo maneja main.js sobre toda la foto (funciona igual en iOS).
+   El range invisible queda para teclado (flechas) y lectores de pantalla. */
+.comparador__control {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.comparador img {
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.comparador__etiquetas {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-2);
+  pointer-events: none;
+}
+.comparador__etiquetas > span {
+  padding: 0.2rem 0.6rem;
+  background: rgb(28 42 74 / 0.78);
+  color: #fff;
+  font-size: var(--fs-pequeno);
+  font-weight: 500;
+  border-radius: 2px;
+}
+
+/* ---------- Celebración ---------- */
+
+.celebracion {
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--color-linea);
+}
+
+.celebracion__fecha {
+  margin-top: var(--space-2);
+  font-size: var(--fs-medio);
+}
+.celebracion__fecha::first-letter {
+  text-transform: uppercase;
+}
+
+.celebracion__cuenta {
+  margin-top: var(--space-1);
+  color: var(--color-tenue);
+}
+
+.agenda {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.agenda__item {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.agenda__hora {
+  font-family: var(--font-display);
+  font-size: var(--fs-hora);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--color-toga);
+  font-variant-numeric: lining-nums;
+  /* Tamaño óptico bajo: el trazo fino del "4" de Bodoni se pierde en el corte de titulares */
+  font-variation-settings: 'opsz' 18;
+  font-weight: 500;
+}
+
+.agenda__titulo {
+  font-size: var(--fs-medio);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.agenda__lugar {
+  color: var(--color-tenue);
+}
+
+.celebracion__vestuario {
+  margin-top: var(--space-4);
+  max-width: 60ch;
+  color: var(--color-tenue);
+}
+
+/* ---------- Lugar ---------- */
+
+.lugar {
+  display: grid;
+  max-width: var(--ancho);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  padding-bottom: var(--space-6);
+  gap: var(--space-4);
+}
+
+.lugar__foto {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 10 / 7;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.lugar__texto {
+  display: grid;
+  gap: var(--space-2);
+  align-content: center;
+  justify-items: start;
+  max-width: 34rem;
+}
+
+.lugar__direccion {
+  font-weight: 500;
+}
+
+/* ---------- Confirmar ---------- */
+
+.confirmar {
+  background: var(--color-tinta);
+  color: #f2f4f8;
+  padding-block: var(--space-6);
+}
+
+.confirmar__interior {
+  display: grid;
+  gap: var(--space-4);
+  max-width: var(--ancho);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.confirmar__foto {
+  display: none;
+}
+
+.confirmar__texto {
+  display: grid;
+  gap: var(--space-2);
+  align-content: center;
+  justify-items: start;
+  max-width: 30rem;
+}
+
+.rsvp {
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+  margin-top: var(--space-2);
+}
+
+.campo {
+  display: grid;
+  gap: 0.4rem;
+}
+.campo label,
+.campo__etiqueta {
+  font-size: var(--fs-pequeno);
+  font-weight: 500;
+  color: #c9d0de;
+}
+.campo input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid #8391b5;
+  border-radius: 4px;
+  background: #24345a;
+  color: #fff;
+}
+.campo input::placeholder {
+  color: #9aa6c0;
+}
+.campo input:focus-visible,
+.confirmar :focus-visible {
+  outline-color: var(--color-oro);
+}
+.campo input[aria-invalid='true'] {
+  border-color: #f08a8d;
+}
+.campo__error {
+  min-height: 1.3em;
+  font-size: var(--fs-pequeno);
+  color: #ffb3b5;
+}
+
+.contador {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.contador__boton {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid #8391b5;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  line-height: 1;
+  transition: background-color 0.2s;
+}
+.contador__boton:hover {
+  background: #24345a;
+}
+.contador__boton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.contador__valor {
+  min-width: 2ch;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+}
+
+/* ---------- Botones y enlaces ---------- */
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 600;
+  transition:
+    background-color 0.2s,
+    transform 0.2s var(--ease);
+}
+.boton:active {
+  transform: scale(0.98);
+}
+.boton--principal {
+  background: var(--color-oro);
+  color: var(--color-tinta);
+}
+.boton--principal:hover {
+  background: #dab65f;
+}
+.boton--secundario {
+  border: 1px solid var(--color-tinta);
+}
+.boton--secundario:hover {
+  background: var(--color-tinta);
+  color: #fff;
+}
+
+.enlace {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+.enlace:hover {
+  text-decoration-thickness: 2px;
+}
+.enlace--claro {
+  margin-top: var(--space-2);
+  color: #dfe4ee;
+}
+
+.aviso {
+  font-size: var(--fs-pequeno);
+  color: #c9d0de;
+}
+
+/* ---------- Pie ---------- */
+
+.pie {
+  padding: var(--space-4) var(--gutter);
+  text-align: center;
+  font-size: var(--fs-pequeno);
+  color: var(--color-tenue);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (min-width: 48rem) {
+  .agenda {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5);
+  }
+  .lugar {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+  }
+  .confirmar__interior {
+    grid-template-columns: minmax(10rem, 15rem) 1fr;
+    align-items: center;
+    gap: var(--space-5);
+  }
+  .confirmar__foto {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 2px;
+  }
+}
+
+/* ---------- Escritorio ---------- */
+
+@media (min-width: 64rem) {
+  .hero {
+    grid-template-columns: 1fr minmax(0, 30rem);
+    grid-template-rows: 1fr auto;
+    column-gap: var(--space-5);
+    align-items: end;
+    min-height: min(100svh, 56rem);
+    padding-top: var(--space-5);
+  }
+  .hero__texto {
+    padding-bottom: var(--space-5);
+  }
+  .comparador {
+    grid-column: 2;
+    grid-row: 1;
+    width: min(100%, calc((100svh - 9rem) * 0.72));
+    min-width: 22rem;
+  }
+  .hero__pista {
+    grid-column: 2;
+  }
+}

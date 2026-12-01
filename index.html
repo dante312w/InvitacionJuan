@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grado de Juan Diego Rivas Silva</title>
+    <meta
+      name="description"
+      content="Juan Diego Rivas Silva se gradúa de bachiller. Mira los detalles de la ceremonia y la cena en Betania, y confirma tu asistencia."
+    />
+    <meta name="theme-color" content="#1c2a4a" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content="Juan Diego se gradúa de bachiller" />
+    <meta
+      property="og:description"
+      content="Del primer birrete al diploma de bachiller. Acompáñalo en su grado y en la cena en Betania."
+    />
+    <meta property="og:image" content="assets/images/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Juan Diego de niño en su grado de preescolar junto a su foto de bachiller 2026"
+    />
+    <!-- Al publicar: og:image debe ser URL absoluta (https://<dominio>/assets/images/og.jpg)
+         y añadir <meta property="og:url" content="https://<dominio>/">. Ver README. -->
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" type="image/png" href="assets/images/icono.png" />
+    <link rel="apple-touch-icon" href="assets/images/icono.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=Figtree:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" as="image" href="assets/images/juan-preescolar.webp" />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <a class="saltar" href="#celebracion">Ir a los detalles del grado</a>
+
+    <header class="hero">
+      <div class="hero__texto">
+        <p class="hero__saludo">Ya me viste con el primer birrete.</p>
+        <h1 class="hero__nombre">
+          <span data-campo="nombre">Juan Diego</span>
+          <span class="hero__apellidos" data-campo="apellidos">Rivas Silva</span>
+        </h1>
+        <p class="hero__lema">
+          Ahora acompáñame a recibir mi diploma de bachiller, el
+          <span data-campo="fechaCorta">12 de diciembre</span>.
+        </p>
+      </div>
+
+      <figure class="comparador">
+        <img
+          class="comparador__img"
+          src="assets/images/juan-bachiller.webp"
+          fetchpriority="high"
+          width="900"
+          height="1250"
+          alt="Juan Diego hoy, sonriente, con la estola de la promoción 2026 y el diploma en la mano"
+        />
+        <div class="comparador__antes">
+          <img
+            class="comparador__img"
+            src="assets/images/juan-preescolar.webp"
+            fetchpriority="high"
+            width="900"
+            height="1250"
+            alt="Juan Diego de niño en su grado de preescolar, con toga y birrete azules"
+          />
+        </div>
+        <div class="comparador__linea" aria-hidden="true">
+          <span class="comparador__tirador">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 6 3 12l6 6M15 6l6 6-6 6" />
+            </svg>
+          </span>
+        </div>
+        <input
+          class="comparador__control"
+          type="range"
+          min="0"
+          max="100"
+          value="50"
+          step="1"
+          aria-label="Comparar la foto de preescolar con la de bachiller"
+        />
+        <figcaption class="comparador__etiquetas">
+          <span>Preescolar</span>
+          <span>Bachiller <span data-campo="promocion">2026</span></span>
+        </figcaption>
+      </figure>
+      <p class="hero__pista" aria-hidden="true">Desliza sobre la foto para verme crecer</p>
+    </header>
+
+    <main>
+      <section class="celebracion" id="celebracion" aria-labelledby="celebracion-titulo">
+        <div class="contenedor">
+          <h2 id="celebracion-titulo" class="titulo-seccion">Así será el día</h2>
+          <p class="celebracion__fecha" data-campo="fechaLarga">Sábado 12 de diciembre</p>
+          <p class="celebracion__cuenta" data-campo="cuentaRegresiva" hidden></p>
+
+          <ol class="agenda">
+            <li class="agenda__item">
+              <p class="agenda__hora" data-campo="horaCeremonia">4:00 p. m.</p>
+              <div>
+                <h3 class="agenda__titulo" data-campo="tituloCeremonia">Ceremonia de grado</h3>
+                <p class="agenda__lugar" data-campo="lugarCeremonia">Colegio Elevación</p>
+                <a class="enlace" data-enlace="mapaCeremonia" target="_blank" rel="noopener noreferrer" hidden>Cómo llegar</a>
+              </div>
+            </li>
+            <li class="agenda__item">
+              <p class="agenda__hora" data-campo="horaCena">7:00 p. m.</p>
+              <div>
+                <h3 class="agenda__titulo" data-campo="tituloCena">Cena de celebración</h3>
+                <p class="agenda__lugar" data-campo="lugarCena">Betania</p>
+              </div>
+            </li>
+          </ol>
+          <p class="celebracion__vestuario" data-campo="vestuario" hidden></p>
+        </div>
+      </section>
+
+      <section class="lugar" aria-labelledby="lugar-titulo">
+        <img
+          class="lugar__foto"
+          src="assets/images/betania.webp"
+          width="1200"
+          height="840"
+          loading="lazy"
+          alt="Fachada de Betania, con listones de madera color cobre y el nombre en letras doradas"
+        />
+        <div class="lugar__texto">
+          <h2 id="lugar-titulo" class="titulo-seccion">Después, a la mesa en Betania</h2>
+          <p>
+            Terminada la ceremonia nos vamos a cenar y a celebrar en familia. Busca la fachada de
+            listones de madera.
+          </p>
+          <p class="lugar__direccion" data-campo="direccionCena" hidden></p>
+          <a class="boton boton--secundario" data-enlace="mapaCena" target="_blank" rel="noopener noreferrer" hidden>
+            Cómo llegar a Betania
+          </a>
+        </div>
+      </section>
+
+      <section class="confirmar" id="confirmar" aria-labelledby="confirmar-titulo">
+        <div class="confirmar__interior">
+          <img
+            class="confirmar__foto"
+            src="assets/images/juan-toga.webp"
+            width="440"
+            height="1140"
+            loading="lazy"
+            alt="Juan Diego de cuerpo entero con toga negra, birrete y estola azul con bordados dorados"
+          />
+          <div class="confirmar__texto">
+            <h2 id="confirmar-titulo" class="titulo-seccion">¿Me acompañas?</h2>
+            <p>
+              Confírmame antes del <span data-campo="fechaLimite">8 de diciembre</span> para guardar
+              tu puesto en la mesa.
+            </p>
+
+            <form class="rsvp" novalidate>
+              <div class="campo">
+                <label for="rsvp-nombre">Tu nombre</label>
+                <input
+                  id="rsvp-nombre"
+                  name="nombre"
+                  type="text"
+                  autocomplete="name"
+                  maxlength="60"
+                  placeholder="Marta Silva"
+                  aria-describedby="rsvp-error"
+                  required
+                />
+                <p class="campo__error" id="rsvp-error" role="alert"></p>
+              </div>
+
+              <div class="campo">
+                <span class="campo__etiqueta" id="rsvp-cantidad-etiqueta">¿Cuántos van, contándote?</span>
+                <div class="contador" role="group" aria-labelledby="rsvp-cantidad-etiqueta">
+                  <button type="button" class="contador__boton" data-paso="-1" aria-label="Uno menos">−</button>
+                  <output class="contador__valor" aria-live="polite">1</output>
+                  <button type="button" class="contador__boton" data-paso="1" aria-label="Uno más">+</button>
+                </div>
+              </div>
+
+              <button type="submit" class="boton boton--principal">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor">
+                  <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z" />
+                </svg>
+                Confirmar por WhatsApp
+              </button>
+            </form>
+
+            <button type="button" class="enlace enlace--claro" data-accion="calendario">
+              Guardar la fecha en mi calendario
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <p>
+        Promoción <span data-campo="promocion">2026</span>,
+        <span data-campo="colegio">Colegio Elevación</span>
+      </p>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

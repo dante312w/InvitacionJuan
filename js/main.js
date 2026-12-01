@@ -1,0 +1,243 @@
+// Interacciones de la invitación: rellena los datos desde config.js, mueve el comparador,
+// arma el mensaje de WhatsApp y genera el archivo de calendario.
+(() => {
+  'use strict';
+
+  const D = window.INVITACION;
+  if (!D) return;
+
+  const ZONA = 'America/Bogota';
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const fmt = (opciones) => new Intl.DateTimeFormat('es-CO', { timeZone: ZONA, ...opciones });
+  const fechaLarga = fmt({ weekday: 'long', day: 'numeric', month: 'long' });
+  const fechaCorta = fmt({ day: 'numeric', month: 'long' });
+  const hora = fmt({ hour: 'numeric', minute: '2-digit', hour12: true });
+
+  const inicioCeremonia = new Date(D.ceremonia.inicio);
+  const inicioCena = new Date(D.cena.inicio);
+  const limite = new Date(`${D.confirmarAntesDe}T12:00:00-05:00`);
+
+  const mapa = (direccion) =>
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(direccion)}`;
+
+  // ---------- Rellenar textos ----------
+  const campos = {
+    nombre: D.graduando.nombre,
+    apellidos: D.graduando.apellidos,
+    promocion: D.graduando.promocion,
+    colegio: D.graduando.colegio,
+    fechaCorta: fechaCorta.format(inicioCeremonia),
+    fechaLarga: fechaLarga.format(inicioCeremonia),
+    fechaLimite: fechaCorta.format(limite),
+    horaCeremonia: hora.format(inicioCeremonia),
+    horaCena: hora.format(inicioCena),
+    tituloCeremonia: D.ceremonia.titulo,
+    lugarCeremonia: D.ceremonia.lugar,
+    tituloCena: D.cena.titulo,
+    lugarCena: D.cena.lugar,
+    direccionCena: D.cena.direccion,
+    vestuario: D.vestuario,
+    cuentaRegresiva: textoCuenta(inicioCeremonia),
+  };
+
+  document.querySelectorAll('[data-campo]').forEach((el) => {
+    const valor = campos[el.dataset.campo];
+    if (valor === undefined) return;
+    el.textContent = valor;
+    el.hidden = !valor;
+  });
+
+  const enlaces = {
+    mapaCeremonia: D.ceremonia.direccion && mapa(D.ceremonia.direccion),
+    mapaCena: D.cena.direccion && mapa(D.cena.direccion),
+  };
+  document.querySelectorAll('[data-enlace]').forEach((el) => {
+    const url = enlaces[el.dataset.enlace];
+    if (url) el.href = url;
+    el.hidden = !url;
+  });
+
+  // Días que faltan, contando por fecha de calendario en Colombia
+  function textoCuenta(fecha) {
+    const diaColombia = (d) => {
+      const [a, m, dia] = new Intl.DateTimeFormat('en-CA', { timeZone: ZONA })
+        .format(d)
+        .split('-')
+        .map(Number);
+      return Date.UTC(a, m - 1, dia);
+    };
+    const dias = Math.round((diaColombia(fecha) - diaColombia(new Date())) / 86_400_000);
+    if (dias < 0) return '';
+    if (dias === 0) return '¡Es hoy!';
+    if (dias === 1) return 'Es mañana.';
+    return `Faltan ${dias} días.`;
+  }
+
+  // ---------- Comparador ----------
+  const comparador = document.querySelector('.comparador');
+  const control = comparador?.querySelector('.comparador__control');
+
+  if (comparador && control) {
+    const pintar = (valor) => {
+      comparador.style.setProperty('--pos', `${valor}%`);
+      control.setAttribute(
+        'aria-valuetext',
+        valor > 95 ? 'Solo preescolar' : valor < 5 ? 'Solo bachiller' : `${Math.round(valor)} % preescolar`,
+      );
+    };
+
+    let intro = 0;
+    const detenerIntro = () => cancelAnimationFrame(intro);
+
+    // Teclado y lector de pantalla
+    control.addEventListener('input', () => {
+      detenerIntro();
+      pintar(Number(control.value));
+    });
+
+    // Mouse y dedo: se arrastra desde cualquier punto de la foto
+    const desdePuntero = (evento) => {
+      const caja = comparador.getBoundingClientRect();
+      const valor = Math.min(100, Math.max(0, ((evento.clientX - caja.left) / caja.width) * 100));
+      control.value = String(Math.round(valor));
+      pintar(valor);
+    };
+    comparador.addEventListener('pointerdown', (evento) => {
+      detenerIntro();
+      comparador.setPointerCapture(evento.pointerId);
+      comparador.classList.add('is-arrastrando');
+      desdePuntero(evento);
+    });
+    comparador.addEventListener('pointermove', (evento) => {
+      if (comparador.hasPointerCapture(evento.pointerId)) desdePuntero(evento);
+    });
+    const soltar = () => comparador.classList.remove('is-arrastrando');
+    comparador.addEventListener('pointerup', soltar);
+    comparador.addEventListener('pointercancel', soltar);
+
+    pintar(Number(control.value));
+
+    // Un solo gesto al cargar: la línea se mece para mostrar que la foto se puede mover.
+    if (!reduceMotion) {
+      const puntos = [50, 76, 28, 50];
+      const duracion = 2200;
+      let inicio = 0;
+      const suave = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+      const paso = (ahora) => {
+        inicio ||= ahora;
+        const t = Math.min((ahora - inicio) / duracion, 1);
+        const tramo = Math.min(Math.floor(t * 3), 2);
+        const local = suave(t * 3 - tramo);
+        const valor = puntos[tramo] + (puntos[tramo + 1] - puntos[tramo]) * local;
+        control.value = String(Math.round(valor));
+        pintar(valor);
+        if (t < 1) intro = requestAnimationFrame(paso);
+      };
+      const arrancar = () => setTimeout(() => (intro = requestAnimationFrame(paso)), 700);
+      const img = comparador.querySelector('.comparador__antes img');
+      if (img.complete) arrancar();
+      else img.addEventListener('load', arrancar, { once: true });
+    }
+  }
+
+  // ---------- Confirmación por WhatsApp ----------
+  const form = document.querySelector('.rsvp');
+  if (form) {
+    const nombre = form.querySelector('#rsvp-nombre');
+    const error = form.querySelector('#rsvp-error');
+    const salida = form.querySelector('.contador__valor');
+    let cantidad = 1;
+    const max = D.maxInvitadosPorConfirmacion || 6;
+
+    const botonesPaso = form.querySelectorAll('[data-paso]');
+    const actualizarContador = () => {
+      salida.value = String(cantidad);
+      botonesPaso.forEach((b) => {
+        b.disabled = Number(b.dataset.paso) < 0 ? cantidad <= 1 : cantidad >= max;
+      });
+    };
+    botonesPaso.forEach((boton) => {
+      boton.addEventListener('click', () => {
+        cantidad = Math.min(max, Math.max(1, cantidad + Number(boton.dataset.paso)));
+        actualizarContador();
+      });
+    });
+    actualizarContador();
+
+    const limpiarError = () => {
+      error.textContent = '';
+      nombre.removeAttribute('aria-invalid');
+    };
+    nombre.addEventListener('input', limpiarError);
+
+    form.addEventListener('submit', (evento) => {
+      evento.preventDefault();
+      const quien = nombre.value.trim();
+      if (quien.length < 2) {
+        error.textContent = `Escribe tu nombre para que ${D.graduando.nombre} sepa quién confirma.`;
+        nombre.setAttribute('aria-invalid', 'true');
+        nombre.focus();
+        return;
+      }
+      limpiarError();
+      const personas = cantidad === 1 ? 'Voy yo.' : `Vamos ${cantidad} personas.`;
+      const mensaje = `Hola, soy ${quien}. Confirmo que voy al grado de ${D.graduando.nombre}. ${personas}`;
+      const numero = String(D.whatsapp).replace(/\D/g, '');
+      const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`;
+      // Si el navegador bloquea la pestaña nueva, abre WhatsApp en la misma.
+      // (Con la opción 'noopener' window.open siempre devuelve null, por eso se corta a mano.)
+      const pestana = window.open(url, '_blank');
+      if (pestana) pestana.opener = null;
+      else window.location.href = url;
+    });
+  }
+
+  // ---------- Archivo de calendario (.ics) ----------
+  const botonCalendario = document.querySelector('[data-accion="calendario"]');
+  botonCalendario?.addEventListener('click', () => {
+    const utc = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    const escapar = (t) =>
+      String(t).replace(/([,;\\])/g, '\\$1').replace(/\r?\n|\r/g, '\\n');
+    const evento = (id, titulo, inicio, minutos, lugar) => [
+      'BEGIN:VEVENT',
+      `UID:${id}-${utc(inicio)}@grado-juan-diego`,
+      `DTSTAMP:${utc(new Date())}`,
+      `DTSTART:${utc(inicio)}`,
+      `DTEND:${utc(new Date(inicio.getTime() + minutos * 60_000))}`,
+      `SUMMARY:${escapar(titulo)}`,
+      `LOCATION:${escapar(lugar)}`,
+      'END:VEVENT',
+    ];
+    const nombre = D.graduando.nombre;
+    const lineas = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//BWL & SOFT//Invitacion de grado//ES',
+      'CALSCALE:GREGORIAN',
+      ...evento(
+        'ceremonia',
+        `${D.ceremonia.titulo} de ${nombre}`,
+        inicioCeremonia,
+        D.ceremonia.duracionMin,
+        [D.ceremonia.lugar, D.ceremonia.direccion].filter(Boolean).join(', '),
+      ),
+      ...evento(
+        'cena',
+        `Cena de grado de ${nombre}`,
+        inicioCena,
+        D.cena.duracionMin,
+        [D.cena.lugar, D.cena.direccion].filter(Boolean).join(', '),
+      ),
+      'END:VCALENDAR',
+    ];
+    const blob = new Blob([lineas.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'grado-juan-diego.ics';
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+})();
