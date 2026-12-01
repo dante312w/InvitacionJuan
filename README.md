@@ -62,8 +62,24 @@ css/reset.css         Reset base
 css/style.css         Tokens de diseño (:root) y estilos
 js/config.js          ÚNICO archivo de datos: nombres, fechas, lugares, WhatsApp
 js/main.js            Relleno de datos, comparador, confirmación por WhatsApp y archivo .ics
+js/musica.js          Botón de música de fondo (inactivo si no hay canción en config.js)
 assets/images/        Fotos optimizadas, imagen para compartir (og.jpg) e ícono
+assets/audio/         Canción de fondo (vacía por ahora)
 ```
+
+## Música de fondo (desactivada)
+
+La página ya trae un reproductor. Mientras no se elija la canción, no se ve ni suena nada.
+
+Para activarlo:
+
+1. Copia la canción en `assets/audio/` en formato MP3, por ejemplo `assets/audio/cancion.mp3`. Para que cargue rápido en el celular, conviene que pese menos de 4 MB (128 kbps alcanza).
+2. En `js/config.js`, dentro de `musica`, escribe la ruta en `archivo` y, si quieres, `titulo` y `artista`.
+3. Opcional: con `inicioSegundos` empieza en el coro, y con `volumen` (de 0 a 1) ajustas el volumen.
+
+Al activarlo aparece un botón redondo abajo a la derecha. Los navegadores no dejan que una página suene sola, así que la música empieza cuando el invitado toca el botón. Se pausa si cambia de pestaña y vuelve al regresar.
+
+Antes de publicar, confirma que tienen permiso para usar la canción en una página pública.
 
 ## Personalización
 
@@ -73,6 +89,7 @@ assets/images/        Fotos optimizadas, imagen para compartir (og.jpg) e ícono
 | Título y descripción al compartir el enlace | `<head>` de `index.html` |
 | Frases del encabezado y de las secciones | `index.html` |
 | Colores y tipografías | Variables `:root` en `css/style.css` |
+| Música de fondo | `musica` en `js/config.js` y el archivo en `assets/audio/` |
 | Fotos | `assets/images/` (mismo nombre y tamaño: comparador 900×1250) |
 
 Las fechas se escriben en hora de Colombia, por ejemplo `2026-12-12T16:00:00-05:00`. La página muestra los formatos en español ("sábado, 12 de diciembre", "4:00 p. m.") y la cuenta regresiva.

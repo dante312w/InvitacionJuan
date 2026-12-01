@@ -39,4 +39,16 @@ window.INVITACION = Object.freeze({
   vestuario: '', // TODO cliente: código de vestuario, si lo hay
 
   maxInvitadosPorConfirmacion: 6,
+
+  // Música de fondo. Está DESACTIVADA mientras "archivo" esté vacío.
+  // Para activarla: copia la canción (mp3) en assets/audio/ y escribe aquí su ruta.
+  // Aparece un botón redondo abajo a la derecha; la música suena solo cuando el invitado lo toca.
+  musica: {
+    archivo: '', // TODO cliente: por ejemplo 'assets/audio/cancion.mp3'
+    titulo: '', // nombre de la canción (lo leen los lectores de pantalla)
+    artista: '',
+    inicioSegundos: 0, // para empezar en una parte de la canción, por ejemplo el coro
+    volumen: 0.6, // de 0 a 1
+    repetir: true,
+  },
 });

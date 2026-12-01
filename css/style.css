@@ -482,6 +482,77 @@ body {
   display: none !important;
 }
 
+/* ---------- Música (solo aparece si config.js tiene una canción) ---------- */
+
+.musica {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--color-tinta);
+  color: var(--color-oro);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.55);
+  transition: transform 0.2s var(--ease);
+}
+.musica:hover {
+  transform: scale(1.06);
+}
+.musica:focus-visible {
+  outline-color: var(--color-oro);
+}
+.musica > * {
+  grid-area: 1 / 1;
+}
+
+.musica__barras {
+  display: none;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+}
+.musica__barras i {
+  width: 3px;
+  height: 100%;
+  background: currentColor;
+  border-radius: 1px;
+  transform-origin: bottom;
+  animation: musica-barra 0.9s ease-in-out infinite alternate;
+}
+.musica__barras i:nth-child(2) {
+  animation-delay: -0.3s;
+}
+.musica__barras i:nth-child(3) {
+  animation-delay: -0.6s;
+}
+
+.musica.is-sonando .musica__nota {
+  display: none;
+}
+.musica.is-sonando .musica__barras {
+  display: flex;
+}
+
+@keyframes musica-barra {
+  from {
+    transform: scaleY(0.3);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .musica__barras i {
+    animation: none;
+    transform: scaleY(0.7);
+  }
+}
+
 /* ---------- Tablet ---------- */
 
 @media (min-width: 48rem) {
