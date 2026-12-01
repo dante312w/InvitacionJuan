@@ -10,8 +10,8 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const fmt = (opciones) => new Intl.DateTimeFormat('es-CO', { timeZone: ZONA, ...opciones });
-  const fechaLarga = fmt({ weekday: 'long', day: 'numeric', month: 'long' });
-  const fechaCorta = fmt({ day: 'numeric', month: 'long' });
+  const fechaLarga = fmt({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const fechaCorta = fmt({ day: 'numeric', month: 'long', year: 'numeric' });
   const hora = fmt({ hour: 'numeric', minute: '2-digit', hour12: true });
 
   const inicioCeremonia = new Date(D.ceremonia.inicio);

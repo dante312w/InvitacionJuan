@@ -32,9 +32,9 @@ window.INVITACION = Object.freeze({
   },
 
   recepcion: {
-    // Si se deja vacía, la página dice "Al terminar la ceremonia" y el calendario
-    // la agenda justo cuando termina la ceremonia.
-    inicio: '', // TODO cliente: hora de la recepción, si tiene una fija
+    // Si se deja vacía, la página dice "Al terminar" y el calendario la agenda
+    // justo cuando termina la ceremonia.
+    inicio: '2026-12-04T18:00:00-05:00', // viernes 4 de diciembre, 6:00 p. m.
     duracionMin: 180,
     titulo: 'Recepción',
     lugar: 'Restaurante Betania',
@@ -52,13 +52,14 @@ window.INVITACION = Object.freeze({
 
   maxInvitadosPorConfirmacion: 6,
 
-  // Música de fondo. Está DESACTIVADA mientras "archivo" esté vacío.
-  // Para activarla: copia la canción (mp3) en assets/audio/ y escribe aquí su ruta.
+  // Música de fondo. Si "archivo" se deja vacío, el botón no aparece.
   // Aparece un botón redondo abajo a la derecha; la música suena solo cuando el invitado lo toca.
+  // Grabación de dominio público (CC0) de Kimiko Ishizaka, tomada de Wikimedia Commons:
+  // https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_Bach_-_Well-Tempered_Clavier,_Book_1_-_01_Prelude_No._1_in_C_major,_BWV_846.ogg
   musica: {
-    archivo: '', // TODO cliente: por ejemplo 'assets/audio/cancion.mp3'
-    titulo: '', // nombre de la canción (lo leen los lectores de pantalla)
-    artista: '',
+    archivo: 'assets/audio/preludio-bach.mp3',
+    titulo: 'Preludio n.º 1 en do mayor', // lo leen los lectores de pantalla
+    artista: 'Johann Sebastian Bach',
     inicioSegundos: 0, // para empezar en una parte de la canción, por ejemplo el coro
     volumen: 0.6, // de 0 a 1
     repetir: true,
