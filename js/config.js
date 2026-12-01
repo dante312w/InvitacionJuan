@@ -12,6 +12,16 @@ window.INVITACION = Object.freeze({
     promocion: '2026',
   },
 
+  // Mensaje del pergamino, en voz de Juan Diego. Cada texto entre comillas es un párrafo.
+  mensaje: {
+    parrafos: [
+      'Del birrete azul del preescolar a la estola de la promoción 2026 pasaron muchas mañanas de uniforme, tareas a última hora y amigos que se volvieron familia.',
+      'Nada de eso lo hice solo. Cada uno de ustedes estuvo ahí: llevándome al colegio, preguntándome cómo me fue y celebrando conmigo cada paso.',
+      'Por eso quiero que este día también sea suyo. Me haría muy feliz verte en mi grado.',
+    ], // TODO cliente: Juan Diego puede cambiar o aprobar este texto
+    firma: 'Juan Diego',
+  },
+
   // Fechas en hora de Colombia (UTC-5). Formato: AAAA-MM-DDTHH:MM:00-05:00
   ceremonia: {
     inicio: '2026-12-04T13:00:00-05:00', // viernes 4 de diciembre, 1:00 p. m.
