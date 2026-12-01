@@ -6,10 +6,10 @@ Landing de una sola página para invitar al grado de bachiller (promoción 2026,
 
 ### Dirección de diseño: "Toda una vida en una foto"
 
-- **Portada:** foto de Juan Diego con un velo azul toga y su nombre en letra manuscrita (Pinyon Script), como el rótulo de su foto de preescolar. En escritorio la foto va a la derecha y el nombre a la izquierda.
+- **Portada:** foto de Juan Diego con un velo azul toga y su nombre en letra manuscrita (Great Vibes), como el rótulo de su foto de preescolar. En escritorio la foto va a la derecha y el nombre a la izquierda.
 - **Idea central:** un comparador que se arrastra sobre la foto y pasa del Juan Diego de preescolar (toga y birrete azules) al bachiller de hoy.
 - **Pergamino:** un mensaje de Juan Diego en un pergamino azul con doble filete dorado, como su estola. Empieza enrollado y se abre al tocarlo.
-- **Tipografías:** Pinyon Script solo para el nombre y la firma, Bodoni Moda para títulos, horas y el mensaje (con un aire de diploma), y Figtree para el texto.
+- **Tipografías:** Great Vibes solo para el nombre y la firma, Libre Caslon Text para títulos, horas y el mensaje (con un aire de diploma), y Figtree para el texto. Se eligieron por sus trazos firmes: las anteriores (Bodoni Moda y Pinyon Script) tenían líneas tan finas que se veían borrosas en pantallas comunes.
 - **Paleta:** sale de las fotos. Gris azulado frío `#eef0f3`, tinta azul noche `#1c2a4a`, azul toga `#24408e`, dorado de estola `#c9a24a` y mostaza del preescolar `#e3b24e` como fondo del comparador.
 - **Movimiento:** al cargar, la portada aparece con un fundido suave. Cuando el comparador entra en pantalla, su línea se mece una vez para mostrar que se puede mover (si el invitado ya lo tocó, no). Con `prefers-reduced-motion` no se mueve nada.
 

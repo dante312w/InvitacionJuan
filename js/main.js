@@ -12,6 +12,7 @@
   const fmt = (opciones) => new Intl.DateTimeFormat('es-CO', { timeZone: ZONA, ...opciones });
   const fechaLarga = fmt({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const fechaCorta = fmt({ day: 'numeric', month: 'long', year: 'numeric' });
+  const diaSemana = fmt({ weekday: 'long' });
   const hora = fmt({ hour: 'numeric', minute: '2-digit', hour12: true });
 
   const inicioCeremonia = new Date(D.ceremonia.inicio);
@@ -31,6 +32,11 @@
     promocion: D.graduando.promocion,
     colegio: D.graduando.colegio,
     fechaCorta: fechaCorta.format(inicioCeremonia),
+    // Espacios que no se cortan para que "viernes 4 de" no quede partido en dos líneas
+    fechaConDia: `${diaSemana.format(inicioCeremonia)} ${fechaCorta.format(inicioCeremonia)}`.replace(
+      /^(\S+) (\d+) (de)/,
+      '$1 $2 $3',
+    ),
     fechaLarga: fechaLarga.format(inicioCeremonia),
     fechaLimite: fechaCorta.format(limite),
     horaCeremonia: hora.format(inicioCeremonia),

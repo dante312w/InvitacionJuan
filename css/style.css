@@ -1,6 +1,6 @@
 /* Invitación de grado de Juan Diego
    Dirección: "Toda una vida en una foto". Abre con una portada de ceremonia (foto con velo azul
-   toga y el nombre en manuscrita, como el rótulo de su foto de preescolar); debajo, el comparador
+   toga y el nombre en manuscrita Great Vibes, como el rótulo de su foto de preescolar); debajo, el comparador
    preescolar → bachiller y un pergamino que se abre. El resto es tipografía tranquila. */
 
 :root {
@@ -17,9 +17,9 @@
   --color-claro: #eef1f8;
   --color-pergamino: #1f3672;
 
-  --font-display: 'Bodoni Moda', 'Didot', 'Times New Roman', serif;
+  --font-display: 'Libre Caslon Text', Georgia, 'Times New Roman', serif;
   --font-texto: 'Figtree', system-ui, sans-serif;
-  --font-manuscrita: 'Pinyon Script', 'Snell Roundhand', cursive;
+  --font-manuscrita: 'Great Vibes', 'Snell Roundhand', cursive;
 
   /* Escala tipográfica (razón ~1.333) */
   --fs-pequeno: 0.875rem;
@@ -318,8 +318,8 @@ body {
   max-width: 32ch;
   margin-inline: auto;
   font-family: var(--font-display);
-  font-size: clamp(1.05rem, 1rem + 0.4vw, 1.25rem);
-  line-height: 1.75;
+  font-size: clamp(1.02rem, 0.97rem + 0.35vw, 1.2rem);
+  line-height: 1.8;
 }
 .pergamino__texto p + p {
   margin-top: 1em;
@@ -488,9 +488,7 @@ body {
   letter-spacing: -0.02em;
   color: var(--color-toga);
   font-variant-numeric: lining-nums;
-  /* Tamaño óptico bajo: el trazo fino del "4" de Bodoni se pierde en el corte de titulares */
-  font-variation-settings: 'opsz' 18;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .agenda__titulo {
