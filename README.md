@@ -2,7 +2,7 @@
 
 ## Descripción
 
-Landing de una sola página para invitar al grado de bachiller (promoción 2026, Colegio Elevación) de Juan Diego Rivas Silva y a la cena de celebración en Betania. Los invitados ven los detalles, confirman por WhatsApp y guardan la fecha en su calendario.
+Landing de una sola página para invitar al grado de bachiller (promoción 2026, Colegio Elevación) de Juan Diego Rivas Silva y a la recepción en el restaurante Betania. Los invitados ven los detalles, confirman por WhatsApp y guardan la fecha en su calendario.
 
 ### Dirección de diseño: "Toda una vida en una foto"
 
@@ -13,19 +13,25 @@ Landing de una sola página para invitar al grado de bachiller (promoción 2026,
 
 ## Supuestos (validar con la familia)
 
-- Fecha y horas provisionales: sábado 12 de diciembre de 2026, ceremonia a las 4:00 p. m. y cena a las 7:00 p. m.
-- La ceremonia es en el Colegio Elevación.
-- Se puede confirmar asistencia hasta el 8 de diciembre.
+- La recepción en Betania empieza al terminar la ceremonia (se calcula 2 horas de ceremonia para el calendario).
+- Se puede confirmar asistencia hasta el 3 de diciembre, el día antes del grado.
 - Por defecto, una sola confirmación cubre hasta 6 personas.
+
+## Datos confirmados
+
+- Ceremonia: viernes 4 de diciembre de 2026, 1:00 p. m., Teatro I.E. Normal Superior San Carlos.
+- Recepción: restaurante Betania.
+- Confirmaciones al WhatsApp 311 365 3010.
+
+## Actualizaciones futuras
+
+- **Botón "Cómo llegar"**: ya está programado, pero oculto. Para activarlo, escribe la dirección del teatro en `ceremonia.direccion` y la de Betania en `recepcion.direccion`, dentro de `js/config.js`. El botón aparece solo y abre Google Maps.
 
 ## Pendiente del cliente
 
 En `js/config.js`, cada dato pendiente está marcado con `TODO cliente`:
 
-- [ ] Fecha y horas reales de la ceremonia y de la cena
-- [ ] Lugar y dirección de la ceremonia
-- [ ] Dirección exacta de Betania (con ella aparece el botón "Cómo llegar")
-- [ ] Número de WhatsApp que recibe las confirmaciones
+- [ ] Hora de la recepción, si tiene una fija
 - [ ] Fecha límite para confirmar
 - [ ] Código de vestuario (opcional)
 
@@ -69,13 +75,13 @@ assets/images/        Fotos optimizadas, imagen para compartir (og.jpg) e ícono
 
 | Qué cambiar | Dónde |
 |---|---|
-| Fechas, horas, lugares, direcciones, WhatsApp, vestuario | `js/config.js` |
+| Fechas, horas, lugares, direcciones, WhatsApp, vestuario, fecha límite | `js/config.js` |
 | Título y descripción al compartir el enlace | `<head>` de `index.html` |
 | Frases del encabezado y de las secciones | `index.html` |
 | Colores y tipografías | Variables `:root` en `css/style.css` |
 | Fotos | `assets/images/` (mismo nombre y tamaño: comparador 900×1250) |
 
-Las fechas se escriben en hora de Colombia, por ejemplo `2026-12-12T16:00:00-05:00`. La página muestra los formatos en español ("sábado, 12 de diciembre", "4:00 p. m.") y la cuenta regresiva.
+Las fechas se escriben en hora de Colombia, por ejemplo `2026-12-04T13:00:00-05:00`. La página muestra los formatos en español ("viernes, 4 de diciembre", "1:00 p. m.") y la cuenta regresiva.
 
 ## Despliegue
 

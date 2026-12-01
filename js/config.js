@@ -14,26 +14,28 @@ window.INVITACION = Object.freeze({
 
   // Fechas en hora de Colombia (UTC-5). Formato: AAAA-MM-DDTHH:MM:00-05:00
   ceremonia: {
-    inicio: '2026-12-12T16:00:00-05:00', // TODO cliente: fecha y hora reales de la ceremonia
+    inicio: '2026-12-04T13:00:00-05:00', // viernes 4 de diciembre, 1:00 p. m.
     duracionMin: 120,
     titulo: 'Ceremonia de grado',
-    lugar: 'Colegio Elevación', // TODO cliente: confirmar dónde es la ceremonia
-    direccion: '', // TODO cliente: dirección de la ceremonia (si se deja vacía no se muestra "Cómo llegar")
+    lugar: 'Teatro I.E. Normal Superior San Carlos',
+    direccion: '', // Actualización futura: con la dirección aparece el botón "Cómo llegar"
   },
 
-  cena: {
-    inicio: '2026-12-12T19:00:00-05:00', // TODO cliente: hora real de la cena
+  recepcion: {
+    // Si se deja vacía, la página dice "Al terminar la ceremonia" y el calendario
+    // la agenda justo cuando termina la ceremonia.
+    inicio: '', // TODO cliente: hora de la recepción, si tiene una fija
     duracionMin: 180,
-    titulo: 'Cena de celebración',
-    lugar: 'Betania',
-    direccion: '', // TODO cliente: dirección exacta de Betania
+    titulo: 'Recepción',
+    lugar: 'Restaurante Betania',
+    direccion: '', // Actualización futura: con la dirección aparece el botón "Cómo llegar"
   },
 
   // Fecha límite para confirmar asistencia
-  confirmarAntesDe: '2026-12-08', // TODO cliente
+  confirmarAntesDe: '2026-12-03', // TODO cliente: confirmar (supuesto: el día antes del grado)
 
   // Número con indicativo de Colombia, sin "+" ni espacios. Ej.: 573001234567
-  whatsapp: '57XXXXXXXXXX', // TODO cliente
+  whatsapp: '573113653010',
 
   // Opcional: deja el texto vacío para ocultarlo
   vestuario: '', // TODO cliente: código de vestuario, si lo hay
