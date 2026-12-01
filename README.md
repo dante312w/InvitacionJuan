@@ -21,15 +21,17 @@ Landing de una sola página para invitar al grado de bachiller (promoción 2026,
 
 - Ceremonia: viernes 4 de diciembre de 2026, 1:00 p. m., Teatro I.E. Normal Superior San Carlos.
 - Recepción: restaurante Betania.
+- Confirmaciones al WhatsApp 311 365 3010.
+
+## Actualizaciones futuras
+
+- **Botón "Cómo llegar"**: ya está programado, pero oculto. Para activarlo, escribe la dirección del teatro en `ceremonia.direccion` y la de Betania en `recepcion.direccion`, dentro de `js/config.js`. El botón aparece solo y abre Google Maps.
 
 ## Pendiente del cliente
 
 En `js/config.js`, cada dato pendiente está marcado con `TODO cliente`:
 
 - [ ] Hora de la recepción, si tiene una fija
-- [ ] Dirección del teatro
-- [ ] Dirección exacta de Betania (con ella aparece el botón "Cómo llegar")
-- [ ] Número de WhatsApp que recibe las confirmaciones
 - [ ] Fecha límite para confirmar
 - [ ] Código de vestuario (opcional)
 

@@ -18,7 +18,7 @@ window.INVITACION = Object.freeze({
     duracionMin: 120,
     titulo: 'Ceremonia de grado',
     lugar: 'Teatro I.E. Normal Superior San Carlos',
-    direccion: '', // TODO cliente: dirección del teatro (si se deja vacía no se muestra "Cómo llegar")
+    direccion: '', // Actualización futura: con la dirección aparece el botón "Cómo llegar"
   },
 
   recepcion: {
@@ -28,14 +28,14 @@ window.INVITACION = Object.freeze({
     duracionMin: 180,
     titulo: 'Recepción',
     lugar: 'Restaurante Betania',
-    direccion: '', // TODO cliente: dirección exacta de Betania
+    direccion: '', // Actualización futura: con la dirección aparece el botón "Cómo llegar"
   },
 
   // Fecha límite para confirmar asistencia
   confirmarAntesDe: '2026-12-03', // TODO cliente: confirmar (supuesto: el día antes del grado)
 
   // Número con indicativo de Colombia, sin "+" ni espacios. Ej.: 573001234567
-  whatsapp: '57XXXXXXXXXX', // TODO cliente
+  whatsapp: '573113653010',
 
   // Opcional: deja el texto vacío para ocultarlo
   vestuario: '', // TODO cliente: código de vestuario, si lo hay
