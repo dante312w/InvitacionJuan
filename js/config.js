@@ -38,6 +38,7 @@ window.INVITACION = Object.freeze({
     duracionMin: 180,
     titulo: 'Recepción',
     lugar: 'Restaurante Betania',
+    barrio: 'La Inmaculada',
     direccion: '', // Actualización futura: con la dirección aparece el botón "Cómo llegar"
   },
 

@@ -21,7 +21,7 @@ Landing de una sola página para invitar al grado de bachiller (promoción 2026,
 ## Datos confirmados
 
 - Ceremonia: viernes 4 de diciembre de 2026, 1:00 p. m., Teatro I.E. Normal Superior San Carlos.
-- Recepción: viernes 4 de diciembre de 2026, 6:00 p. m., restaurante Betania.
+- Recepción: viernes 4 de diciembre de 2026, 6:00 p. m., restaurante Betania, barrio La Inmaculada.
 - Confirmaciones al WhatsApp 311 365 3010.
 - Mensaje del pergamino aprobado por Juan Diego.
 

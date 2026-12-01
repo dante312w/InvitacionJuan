@@ -44,7 +44,10 @@
     tituloCeremonia: D.ceremonia.titulo,
     lugarCeremonia: D.ceremonia.lugar,
     tituloRecepcion: D.recepcion.titulo,
-    lugarRecepcion: D.recepcion.lugar,
+    lugarRecepcion: [D.recepcion.lugar, D.recepcion.barrio && `barrio ${D.recepcion.barrio}`]
+      .filter(Boolean)
+      .join(', '),
+    barrioRecepcion: D.recepcion.barrio ? `Barrio ${D.recepcion.barrio}` : '',
     direccionRecepcion: D.recepcion.direccion,
     vestuario: D.vestuario,
     cuentaRegresiva: textoCuenta(inicioCeremonia),
@@ -280,7 +283,9 @@
         `${D.recepcion.titulo} del grado de ${nombre}`,
         inicioRecepcion,
         D.recepcion.duracionMin,
-        [D.recepcion.lugar, D.recepcion.direccion].filter(Boolean).join(', '),
+        [D.recepcion.lugar, D.recepcion.barrio && `barrio ${D.recepcion.barrio}`, D.recepcion.direccion]
+          .filter(Boolean)
+          .join(', '),
       ),
       'END:VCALENDAR',
     ];
