@@ -32,9 +32,9 @@ window.INVITACION = Object.freeze({
   },
 
   recepcion: {
-    // Si se deja vacía, la página dice "Al terminar la ceremonia" y el calendario
-    // la agenda justo cuando termina la ceremonia.
-    inicio: '', // TODO cliente: hora de la recepción, si tiene una fija
+    // Si se deja vacía, la página dice "Al terminar" y el calendario la agenda
+    // justo cuando termina la ceremonia.
+    inicio: '2026-12-04T18:00:00-05:00', // viernes 4 de diciembre, 6:00 p. m.
     duracionMin: 180,
     titulo: 'Recepción',
     lugar: 'Restaurante Betania',

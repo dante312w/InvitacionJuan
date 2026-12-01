@@ -15,14 +15,13 @@ Landing de una sola página para invitar al grado de bachiller (promoción 2026,
 
 ## Supuestos (validar con la familia)
 
-- La recepción en Betania empieza al terminar la ceremonia (se calcula 2 horas de ceremonia para el calendario).
-- Se puede confirmar asistencia hasta el 3 de diciembre, el día antes del grado.
+- Se puede confirmar asistencia hasta el 3 de diciembre de 2026, el día antes del grado.
 - Por defecto, una sola confirmación cubre hasta 6 personas.
 
 ## Datos confirmados
 
 - Ceremonia: viernes 4 de diciembre de 2026, 1:00 p. m., Teatro I.E. Normal Superior San Carlos.
-- Recepción: restaurante Betania.
+- Recepción: viernes 4 de diciembre de 2026, 6:00 p. m., restaurante Betania.
 - Confirmaciones al WhatsApp 311 365 3010.
 - Mensaje del pergamino aprobado por Juan Diego.
 
@@ -34,7 +33,6 @@ Landing de una sola página para invitar al grado de bachiller (promoción 2026,
 
 En `js/config.js`, cada dato pendiente está marcado con `TODO cliente`:
 
-- [ ] Hora de la recepción, si tiene una fija
 - [ ] Fecha límite para confirmar
 - [ ] Código de vestuario (opcional)
 
@@ -102,7 +100,7 @@ Antes de publicar, confirma que tienen permiso para usar la canción en una pág
 | Música de fondo | `musica` en `js/config.js` y el archivo en `assets/audio/` |
 | Fotos | `assets/images/` (mismo nombre y tamaño: comparador 900×1250) |
 
-Las fechas se escriben en hora de Colombia, por ejemplo `2026-12-04T13:00:00-05:00`. La página muestra los formatos en español ("viernes, 4 de diciembre", "1:00 p. m.") y la cuenta regresiva.
+Las fechas se escriben en hora de Colombia, por ejemplo `2026-12-04T13:00:00-05:00`. La página muestra los formatos en español ("viernes, 4 de diciembre de 2026", "1:00 p. m.") y la cuenta regresiva.
 
 ## Despliegue
 
