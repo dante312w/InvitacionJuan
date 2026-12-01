@@ -24,6 +24,7 @@ Landing de una sola página para invitar al grado de bachiller (promoción 2026,
 - Ceremonia: viernes 4 de diciembre de 2026, 1:00 p. m., Teatro I.E. Normal Superior San Carlos.
 - Recepción: restaurante Betania.
 - Confirmaciones al WhatsApp 311 365 3010.
+- Mensaje del pergamino aprobado por Juan Diego.
 
 ## Actualizaciones futuras
 
@@ -35,7 +36,6 @@ En `js/config.js`, cada dato pendiente está marcado con `TODO cliente`:
 
 - [ ] Hora de la recepción, si tiene una fija
 - [ ] Fecha límite para confirmar
-- [ ] Aprobar o cambiar el mensaje del pergamino (lo redactamos nosotros, en voz de Juan Diego)
 - [ ] Código de vestuario (opcional)
 
 ## Stack
