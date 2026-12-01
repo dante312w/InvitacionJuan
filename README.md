@@ -69,24 +69,31 @@ css/reset.css         Reset base
 css/style.css         Tokens de diseño (:root) y estilos
 js/config.js          ÚNICO archivo de datos: nombres, fechas, lugares, WhatsApp
 js/main.js            Relleno de datos, comparador, confirmación por WhatsApp y archivo .ics
-js/musica.js          Botón de música de fondo (inactivo si no hay canción en config.js)
+js/musica.js          Botón de música de fondo
 assets/images/        Fotos optimizadas, imagen para compartir (og.jpg) e ícono
-assets/audio/         Canción de fondo (vacía por ahora)
+assets/audio/         Música de fondo (preludio de Bach, dominio público)
 ```
 
-## Música de fondo (desactivada)
+## Música de fondo
 
-La página ya trae un reproductor. Mientras no se elija la canción, no se ve ni suena nada.
+La familia dejó la música a nuestra elección. Suena el **Preludio n.º 1 en do mayor, BWV 846** de Johann Sebastian Bach, al piano, tocado por Kimiko Ishizaka.
 
-Para activarlo:
+- **Licencia:** la grabación está en el dominio público (CC0 1.0). Ishizaka la donó en su proyecto *Open Well-Tempered Clavier*. Se puede publicar sin pagar ni dar crédito. Fuente: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_Bach_-_Well-Tempered_Clavier,_Book_1_-_01_Prelude_No._1_in_C_major,_BWV_846.ogg).
+- **Archivo:** `assets/audio/preludio-bach.mp3`, MP3 de 128 kbps, 2,5 MB y 2 min 41 s.
+  - Se convirtió desde el original OGG.
+  - Se quitaron los silencios del principio y del final y se igualó el volumen.
+  - Se le agregó una entrada y una salida suaves para que la repetición no se note.
 
-1. Copia la canción en `assets/audio/` en formato MP3, por ejemplo `assets/audio/cancion.mp3`. Para que cargue rápido en el celular, conviene que pese menos de 4 MB (128 kbps alcanza).
-2. En `js/config.js`, dentro de `musica`, escribe la ruta en `archivo` y, si quieres, `titulo` y `artista`.
-3. Opcional: con `inicioSegundos` empieza en el coro, y con `volumen` (de 0 a 1) ajustas el volumen.
+El botón redondo aparece abajo a la derecha. Los navegadores no dejan que una página suene sola, así que la música empieza cuando el invitado toca el botón. Se pausa si cambia de pestaña y vuelve al regresar.
 
-Al activarlo aparece un botón redondo abajo a la derecha. Los navegadores no dejan que una página suene sola, así que la música empieza cuando el invitado toca el botón. Se pausa si cambia de pestaña y vuelve al regresar.
+**Para cambiar la canción:**
 
-Antes de publicar, confirma que tienen permiso para usar la canción en una página pública.
+1. Copia el MP3 en `assets/audio/`. Conviene que pese menos de 4 MB para que cargue rápido en el celular.
+2. En `js/config.js`, dentro de `musica`, cambia `archivo`, `titulo` y `artista`.
+3. Opcional: `inicioSegundos` hace que empiece en una parte de la canción y `volumen` (de 0 a 1) ajusta el volumen.
+4. Confirma que tienen permiso para usar la canción nueva en una página pública.
+
+Para quitar la música, deja `archivo` vacío.
 
 ## Personalización
 
