@@ -15,7 +15,7 @@
     <meta property="og:title" content="Juan Diego se gradúa de bachiller" />
     <meta
       property="og:description"
-      content="Del primer birrete al diploma de bachiller. Acompáñalo en su grado el viernes 4 de diciembre y en la recepción en Betania."
+      content="Del primer birrete al diploma de bachiller. Acompáñalo en su grado el viernes 4 de diciembre de 2026 y en la recepción en Betania."
     />
     <meta property="og:image" content="assets/images/og.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -35,78 +35,129 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=Figtree:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=Pinyon+Script&family=Figtree:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="preload" as="image" href="assets/images/juan-preescolar.webp" />
+    <link rel="preload" as="image" href="assets/images/juan-portada.webp" />
     <link rel="stylesheet" href="css/reset.css" />
     <link rel="stylesheet" href="css/style.css" />
   </head>
 
   <body>
-    <a class="saltar" href="#celebracion">Ir a los detalles del grado</a>
+    <a class="saltar" href="#inicio">Ir a los detalles del grado</a>
 
-    <header class="hero">
-      <div class="hero__texto">
-        <p class="hero__saludo">Ya me viste con el primer birrete.</p>
-        <h1 class="hero__nombre">
-          <span data-campo="nombre">Juan Diego</span>
-          <span class="hero__apellidos" data-campo="apellidos">Rivas Silva</span>
+    <header class="portada">
+      <img
+        class="portada__foto"
+        src="assets/images/juan-portada.webp"
+        fetchpriority="high"
+        width="1142"
+        height="1330"
+        alt=""
+      />
+      <div class="portada__contenido">
+        <p class="portada__antes">Bachiller, promoción <span data-campo="promocion">2026</span></p>
+        <h1 class="portada__nombre">
+          <span class="portada__manuscrita" data-campo="nombre">Juan Diego</span>
+          <span class="portada__apellidos" data-campo="apellidos">Rivas Silva</span>
         </h1>
-        <p class="hero__lema">
-          Ahora acompáñame a recibir mi diploma de bachiller, el
-          <span data-campo="fechaCorta">4 de diciembre</span>.
-        </p>
+        <p class="portada__fecha" data-campo="fechaLarga">Viernes, 4 de diciembre de 2026</p>
       </div>
-
-      <figure class="comparador">
-        <img
-          class="comparador__img"
-          src="assets/images/juan-bachiller.webp"
-          fetchpriority="high"
-          width="900"
-          height="1250"
-          alt="Juan Diego hoy, sonriente, con la estola de la promoción 2026 y el diploma en la mano"
-        />
-        <div class="comparador__antes">
-          <img
-            class="comparador__img"
-            src="assets/images/juan-preescolar.webp"
-            fetchpriority="high"
-            width="900"
-            height="1250"
-            alt="Juan Diego de niño en su grado de preescolar, con toga y birrete azules"
-          />
-        </div>
-        <div class="comparador__linea" aria-hidden="true">
-          <span class="comparador__tirador">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 6 3 12l6 6M15 6l6 6-6 6" />
-            </svg>
-          </span>
-        </div>
-        <input
-          class="comparador__control"
-          type="range"
-          min="0"
-          max="100"
-          value="50"
-          step="1"
-          aria-label="Comparar la foto de preescolar con la de bachiller"
-        />
-        <figcaption class="comparador__etiquetas">
-          <span>Preescolar</span>
-          <span>Bachiller <span data-campo="promocion">2026</span></span>
-        </figcaption>
-      </figure>
-      <p class="hero__pista" aria-hidden="true">Desliza sobre la foto para verme crecer</p>
+      <a class="portada__bajar" href="#inicio">
+        Ver la invitación
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </a>
     </header>
 
     <main>
+      <section class="inicio" id="inicio" aria-labelledby="inicio-titulo">
+        <div class="inicio__texto">
+          <h2 id="inicio-titulo" class="inicio__saludo">Ya me viste con el primer birrete.</h2>
+          <p class="inicio__lema">
+            Ahora acompáñame a recibir mi diploma de bachiller, el
+            <span data-campo="fechaCorta">4 de diciembre de 2026</span>.
+          </p>
+        </div>
+
+        <figure class="comparador">
+          <img
+            class="comparador__img"
+            src="assets/images/juan-bachiller.webp"
+            loading="lazy"
+            width="900"
+            height="1250"
+            alt="Juan Diego hoy, sonriente, con la estola de la promoción 2026 y el diploma en la mano"
+          />
+          <div class="comparador__antes">
+            <img
+              class="comparador__img"
+              src="assets/images/juan-preescolar.webp"
+              loading="lazy"
+              width="900"
+              height="1250"
+              alt="Juan Diego de niño en su grado de preescolar, con toga y birrete azules"
+            />
+          </div>
+          <div class="comparador__linea" aria-hidden="true">
+            <span class="comparador__tirador">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 6 3 12l6 6M15 6l6 6-6 6" />
+              </svg>
+            </span>
+          </div>
+          <input
+            class="comparador__control"
+            type="range"
+            min="0"
+            max="100"
+            value="50"
+            step="1"
+            aria-label="Comparar la foto de preescolar con la de bachiller"
+          />
+          <figcaption class="comparador__etiquetas">
+            <span>Preescolar</span>
+            <span>Bachiller <span data-campo="promocion">2026</span></span>
+          </figcaption>
+        </figure>
+        <p class="inicio__pista" aria-hidden="true">Desliza sobre la foto para verme crecer</p>
+      </section>
+
+      <section class="mensaje" aria-labelledby="mensaje-titulo">
+        <h2 id="mensaje-titulo" class="titulo-seccion mensaje__titulo">Unas palabras para ti</h2>
+        <div class="pergamino" data-pergamino>
+          <span class="pergamino__rodillo" aria-hidden="true"></span>
+          <div class="pergamino__hoja" id="pergamino-hoja">
+            <div class="pergamino__interior">
+              <div class="pergamino__papel">
+                <div class="pergamino__texto" data-mensaje>
+                  <p>
+                    Del birrete azul del preescolar a la estola de la promoción 2026 pasaron muchas
+                    mañanas de uniforme, tareas a última hora y amigos que se volvieron familia.
+                  </p>
+                </div>
+                <p class="pergamino__firma" data-campo="firma">Juan Diego</p>
+              </div>
+            </div>
+          </div>
+          <span class="pergamino__rodillo" aria-hidden="true"></span>
+          <button
+            type="button"
+            class="pergamino__boton"
+            aria-controls="pergamino-hoja"
+            aria-expanded="true"
+            hidden
+          >
+            Abrir el pergamino
+          </button>
+        </div>
+      </section>
+
       <section class="celebracion" id="celebracion" aria-labelledby="celebracion-titulo">
         <div class="contenedor">
           <h2 id="celebracion-titulo" class="titulo-seccion">Así será el día</h2>
-          <p class="celebracion__fecha" data-campo="fechaLarga">Viernes, 4 de diciembre</p>
+          <p class="celebracion__fecha" data-campo="fechaLarga">Viernes, 4 de diciembre de 2026</p>
           <p class="celebracion__cuenta" data-campo="cuentaRegresiva" hidden></p>
 
           <ol class="agenda">
@@ -119,7 +170,7 @@
               </div>
             </li>
             <li class="agenda__item">
-              <p class="agenda__hora" data-campo="horaRecepcion">Al terminar</p>
+              <p class="agenda__hora" data-campo="horaRecepcion">6:00 p. m.</p>
               <div>
                 <h3 class="agenda__titulo" data-campo="tituloRecepcion">Recepción</h3>
                 <p class="agenda__lugar" data-campo="lugarRecepcion">Restaurante Betania</p>
@@ -142,7 +193,7 @@
         <div class="lugar__texto">
           <h2 id="lugar-titulo" class="titulo-seccion">Después, la recepción en Betania</h2>
           <p>
-            Terminada la ceremonia nos vemos en el restaurante Betania para celebrar juntos. Busca
+            En la tarde nos vemos en el restaurante Betania para celebrar juntos. Busca
             la fachada de listones de madera.
           </p>
           <p class="lugar__direccion" data-campo="direccionRecepcion" hidden></p>
@@ -165,7 +216,7 @@
           <div class="confirmar__texto">
             <h2 id="confirmar-titulo" class="titulo-seccion">¿Me acompañas?</h2>
             <p>
-              Confírmame a más tardar el <span data-campo="fechaLimite">3 de diciembre</span> para
+              Confírmame a más tardar el <span data-campo="fechaLimite">3 de diciembre de 2026</span> para
               guardar tu puesto en la recepción.
             </p>
 
@@ -219,5 +270,6 @@
 
     <script src="js/config.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/musica.js"></script>
   </body>
 </html>
