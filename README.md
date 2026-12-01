@@ -84,7 +84,13 @@ La familia dejó la música a nuestra elección. Suena el **Preludio n.º 1 en d
   - Se quitaron los silencios del principio y del final y se igualó el volumen.
   - Se le agregó una entrada y una salida suaves para que la repetición no se note.
 
-El botón redondo aparece abajo a la derecha. Los navegadores no dejan que una página suene sola, así que la música empieza cuando el invitado toca el botón. Se pausa si cambia de pestaña y vuelve al regresar.
+**Cuándo suena:**
+
+- Al abrir la página, intenta sonar de inmediato. Algunos navegadores de computador lo permiten.
+- Casi todos, y siempre los celulares (también el iPhone), bloquean el sonido hasta que la persona interactúa. Es una regla de los navegadores que ninguna página puede saltarse. En ese caso la música arranca con el **primer toque, clic o tecla en cualquier parte** de la invitación.
+- Deslizar para bajar no cuenta como toque, porque los navegadores no lo consideran una interacción.
+- El botón redondo de abajo a la derecha sirve para pausarla o reanudarla. Si el invitado la pausa, no vuelve a sonar sola.
+- La música se pausa si el invitado cambia de pestaña y vuelve cuando regresa.
 
 **Para cambiar la canción:**
 

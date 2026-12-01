@@ -1,6 +1,10 @@
-// Música de fondo opcional. No hace nada mientras `musica.archivo` esté vacío en config.js.
-// Los navegadores no dejan sonar audio sin un toque del visitante, así que la canción
-// arranca con un botón flotante y nunca sola.
+// Música de fondo. No hace nada mientras `musica.archivo` esté vacío en config.js.
+//
+// Arranque: al cargar, la página intenta sonar de inmediato. Los navegadores casi siempre lo
+// bloquean hasta que el visitante interactúa, así que en ese caso la canción arranca con el
+// primer toque, clic o tecla en cualquier parte de la página (deslizar para bajar no cuenta:
+// los navegadores no lo consideran una interacción). El botón flotante sirve para pausar o
+// reanudar; si el visitante la pausa, no vuelve a sonar sola.
 (() => {
   'use strict';
 
@@ -13,7 +17,7 @@
 
   const audio = new Audio();
   audio.src = M.archivo;
-  audio.preload = 'none';
+  audio.preload = 'auto';
   audio.loop = M.repetir !== false;
 
   const boton = document.createElement('button');
@@ -40,7 +44,7 @@
   const fundir = (hasta, alTerminar) => {
     cancelAnimationFrame(fundido);
     const desde = audio.volume;
-    const duracion = reduceMotion ? 0 : 900;
+    const duracion = reduceMotion ? 0 : 1200;
     let inicio = 0;
     const paso = (ahora) => {
       inicio ||= ahora;
@@ -53,17 +57,26 @@
   };
 
   let primeraVez = true;
+  let pausadaPorVisitante = false;
+
+  // Devuelve true si la música quedó sonando
   const reproducir = async () => {
+    if (!audio.paused) return true;
     if (primeraVez && M.inicioSegundos) audio.currentTime = M.inicioSegundos;
-    primeraVez = false;
     audio.volume = 0;
     try {
       await audio.play();
+      primeraVez = false;
       etiquetar(true);
       fundir(volumenFinal);
-    } catch {
+      return true;
+    } catch (error) {
+      // Otro intento (por ejemplo, un toque del visitante) pudo haberla arrancado mientras tanto
+      if (!audio.paused) return true;
       etiquetar(false);
-      boton.title = 'No se pudo reproducir la canción';
+      // NotAllowedError = el navegador espera una interacción; no es una falla
+      if (error?.name !== 'NotAllowedError') boton.title = 'No se pudo reproducir la canción';
+      return false;
     }
   };
   const pausar = () => {
@@ -71,7 +84,42 @@
     fundir(0, () => audio.pause());
   };
 
-  boton.addEventListener('click', () => (audio.paused ? reproducir() : pausar()));
+  boton.addEventListener('click', () => {
+    if (audio.paused) {
+      pausadaPorVisitante = false;
+      reproducir();
+    } else {
+      pausadaPorVisitante = true;
+      pausar();
+    }
+  });
+
+  // ---------- Arranque desde el inicio ----------
+  const EVENTOS = ['pointerup', 'touchend', 'click', 'keydown'];
+  const quitarEscuchas = () =>
+    EVENTOS.forEach((tipo) => document.removeEventListener(tipo, alPrimerToque, true));
+
+  async function alPrimerToque(evento) {
+    // El botón de música maneja sus propios toques
+    if (boton.contains(evento.target)) {
+      quitarEscuchas();
+      return;
+    }
+    if (pausadaPorVisitante) {
+      quitarEscuchas();
+      return;
+    }
+    if (await reproducir()) quitarEscuchas();
+  }
+
+  EVENTOS.forEach((tipo) =>
+    document.addEventListener(tipo, alPrimerToque, { capture: true, passive: true }),
+  );
+
+  // Primer intento: sonar apenas carga la página (funciona si el navegador lo permite)
+  reproducir().then((sono) => {
+    if (sono) quitarEscuchas();
+  });
 
   // Si el visitante cambia de pestaña la música se pausa, y vuelve cuando regresa
   let pausadaPorPestana = false;
